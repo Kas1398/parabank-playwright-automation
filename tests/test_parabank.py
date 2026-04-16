@@ -2,6 +2,7 @@ from pages.login_page import LoginPage
 from pages.account_overview_page import AccountOverviewPage
 from pages.transfer_funds_page import TransferFundsPage
 from pages.bill_pay_page import BillPayPage
+from config import DEMO_USERNAME, DEMO_PASSWORD
 
 def test_stable_banking_flow(page):
     """Stable End-to-End Banking Flow using demo user"""
@@ -13,7 +14,7 @@ def test_stable_banking_flow(page):
 
     # Step 1: Login with stable demo user
     login_page.navigate()
-    login_page.login("john", "demo")
+    login_page.login(DEMO_USERNAME, DEMO_PASSWORD)
     
     # Wait for page to fully load
     page.wait_for_load_state("networkidle", timeout=10000)
